@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR NAILS. YOUR RULES. — Nail Studio Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --y2k-pink: #ff7ac6;
+      --y2k-hot: #ff3ea5;
+      --y2k-lav: #c9a7ff;
+      --y2k-ice: #e8f4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(135deg, #ffd6ec 0%, #f3d4ff 48%, #d9e6ff 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #3d2240;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Y2K Grid Overlay */
+    .y2k-grid-bg {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .font-y2k {
+      font-family: 'Syne', 'Kanit', sans-serif;
+    }
+
+    /* Glossy Y2K Title */
+    .title-glow {
+      background: linear-gradient(180deg, #ff2e93 0%, #c837ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 14px rgba(255, 62, 165, 0.25));
+    }
+
+    /* Glassmorphic Boutique Panel */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 12px 32px rgba(176, 98, 179, 0.14),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Glossy Pill Button */
+    .btn-glossy {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .btn-glossy::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 8%;
+      right: 8%;
+      height: 42%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+    .btn-glossy:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn-glossy:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Metallic Silver Scalloped Jewelry Tray */
+    .silver-tray-outer {
+      position: relative;
+      background: linear-gradient(145deg, #ffffff 0%, #d8dee9 28%, #f8fafc 50%, #b8c2d1 78%, #eef2f6 100%);
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow:
+        0 22px 45px rgba(120, 74, 138, 0.22),
+        0 6px 14px rgba(0, 0, 0, 0.08),
+        inset 0 3px 6px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 8px rgba(100, 116, 139, 0.35);
+      border: 2px solid #ffffff;
+    }
+
+    .silver-tray-inner {
+      position: relative;
+      background: radial-gradient(ellipse at 35% 25%, #ffffff 0%, #eef2f7 45%, #d6dde8 100%);
+      border-radius: 32px;
+      box-shadow:
+        inset 0 6px 18px rgba(100, 116, 139, 0.28),
+        inset 0 -4px 10px rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Nail Interactive Animations */
+    .nail-slot {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .nail-slot:hover {
+      transform: translateY(-6px) scale(1.05);
+    }
+    .nail-slot.pop-anim {
+      animation: nailPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes nailPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.14) translateY(-6px); }
+      100% { transform: scale(1); }
+    }
+
+    /* Polish Bottle Hover & Active Bounce */
+    .polish-btn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .polish-btn:hover {
+      transform: translateY(-5px) rotate(-4deg);
+    }
+    .polish-btn.active-tool {
+      transform: translateY(-6px) scale(1.08);
+      filter: drop-shadow(0 6px 10px rgba(255, 62, 165, 0.45));
+    }
+
+    /* Thermal Receipt Paper with Zigzag Bottom */
+    .receipt-paper {
+      position: relative;
+      background: #fffdf9;
+      box-shadow: 0 14px 30px rgba(133, 74, 138, 0.15);
+      border-top: 6px solid #ff7ac6;
+      border-radius: 14px 14px 0 0;
+    }
+    .receipt-paper::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -12px;
+      height: 12px;
+      background:
+        linear-gradient(-45deg, transparent 6px, #fffdf9 6px) 0 0 / 12px 12px repeat-x,
+        linear-gradient(45deg, transparent 6px, #fffdf9 6px) 0 0 / 12px 12px repeat-x;
+      filter: drop-shadow(0 4px 3px rgba(133, 74, 138, 0.1));
+    }
+
+    /* Floating Sparkle Particle */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 18px;
+      animation: floatSparkle 0.75s ease-out forwards;
+    }
+    @keyframes floatSparkle {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(45deg);
+      }
+    }
+
+    /* Custom Scrollbar for Tool Shelf */
+    .cute-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .cute-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+    }
+    .cute-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 122, 198, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="y2k-grid-bg selection:bg-pink-300 selection:text-white">
+
+  <!-- Main App Container -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="glass-panel rounded-3xl px-4 sm:px-6 py-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-400 to-purple-500 flex items-center justify-center text-2xl shadow-md border-2 border-white">
+          💅
+        </div>
+        <div>
+          <h1 class="font-y2k text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight title-glow leading-none">
+            YOUR NAILS. YOUR RULES.
+          </h1>
+          <p class="text-xs sm:text-sm text-fuchsia-700/80 font-medium mt-0.5">
+            ✨ Y2K Boutique Nail Studio Game
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Stats -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Mode Switcher -->
+        <div class="bg-pink-100/80 p-1 rounded-2xl border border-pink-200 flex items-center">
+          <button id="btnModeOrder" onclick="switchMode('order')"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-sm">
+            🧾 โหมดรับออเดอร์
+          </button>
+          <button id="btnModeFree" onclick="switchMode('free')"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-fuchsia-800 hover:bg-white/60">
+            🎨 โหมดอิสระ
+          </button>
+        </div>
+
+        <!-- Stats Pills -->
+        <div class="flex items-center gap-2">
+          <div class="bg-white/90 border border-pink-200 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-sm" title="เหรียญสะสม">
+            <span class="text-base">💰</span>
+            <span id="coinCount" class="font-bold text-sm sm:text-base text-pink-600">120</span>
+          </div>
+          <div class="bg-white/90 border border-purple-200 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-sm" title="ออเดอร์ที่ส่งแล้ว">
+            <span class="text-base">📦</span>
+            <span id="orderCount" class="font-bold text-sm sm:text-base text-purple-600">0</span>
+          </div>
+          <!-- Sound Toggle -->
+          <button id="btnSound" onclick="toggleSound()"
+            class="w-9 h-9 rounded-2xl bg-white/90 border border-pink-200 flex items-center justify-center text-base shadow-sm hover:scale-105 transition"
+            title="เปิด/ปิดเสียง">
+            🔊
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 3-COLUMN WORKSPACE ==================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
+
+      <!-- 1. LEFT PANEL: TOOL SHELF -->
+      <section class="lg:col-span-4 glass-panel rounded-3xl p-4 flex flex-col gap-3">
+        <!-- Category Tabs -->
+        <div class="grid grid-cols-4 gap-1.5 bg-pink-100/70 p-1.5 rounded-2xl border border-pink-200/80">
+          <button onclick="selectTab('shape')" id="tab-shape" class="tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all text-fuchsia-800">
+            💅 ทรงเล็บ
+          </button>
+          <button onclick="selectTab('color')" id="tab-color" class="tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all bg-white text-pink-600 shadow-sm">
+            🎨 สีทาเล็บ
+          </button>
+          <button onclick="selectTab('pattern')" id="tab-pattern" class="tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all text-fuchsia-800">
+            ✨ ลาย/ฟินิช
+          </button>
+          <button onclick="selectTab('charm')" id="tab-charm" class="tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all text-fuchsia-800">
+            🎀 ของแต่ง
+          </button>
+        </div>
+
+        <!-- Active Tool Indicator -->
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-3.5 py-2 border border-pink-100 text-xs">
+          <span class="text-fuchsia-700/80 font-medium">อุปกรณ์ที่เลือกอยู่:</span>
+          <span id="activeToolLabel" class="font-bold text-pink-600 flex items-center gap-1.5">
+            Bubblegum Pink
+          </span>
+        </div>
+
+        <!-- Tool Grid Content -->
+        <div id="toolContent" class="min-h-[290px] max-h-[380px] overflow-y-auto cute-scroll pr-1">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Tip Footer -->
+        <p class="text-[11px] text-center text-fuchsia-700/70 bg-pink-50/70 rounded-xl py-1.5 px-2">
+          💡 คลิกเลือกสี/ลาย/ของแต่ง แล้วจิ้มที่เล็บบนถาดเงินทีละนิ้ว หรือกด <b>ทาครบทุกนิ้ว</b> ได้เลย!
+        </p>
+      </section>
+
+      <!-- 2. CENTER STAGE: THE SILVER TRAY -->
+      <section class="lg:col-span-5 flex flex-col items-center gap-4">
+        <!-- Silver Scalloped Tray -->
+        <div class="w-full silver-tray-outer">
+          <!-- Cute Decorative Corner Sparkles -->
+          <div class="absolute -top-2.5 -left-2 text-xl pointer-events-none select-none">✨</div>
+          <div class="absolute -bottom-2 -right-1 text-xl pointer-events-none select-none">💎</div>
+
+          <div class="silver-tray-inner px-3 sm:px-5 py-6 sm:py-8 flex flex-col items-center">
+            <!-- Tray Top Label -->
+            <div class="mb-4 px-3.5 py-1 rounded-full bg-white/80 border border-slate-200 shadow-sm text-[11px] font-semibold tracking-wider text-slate-500 uppercase flex items-center gap-1.5">
+              <span>🪞 Press-On Nail Set</span>
+              <span class="text-pink-400">•</span>
+              <span id="trayShapeBadge" class="text-pink-500">Almond</span>
+            </div>
+
+            <!-- 5 Press-On Nails Display -->
+            <div id="nailTray" class="w-full grid grid-cols-5 gap-1.5 sm:gap-3 items-end justify-items-center py-2">
+              <!-- Rendered dynamically via SVG -->
+            </div>
+
+            <!-- Finger Names -->
+            <div class="w-full grid grid-cols-5 gap-1.5 sm:gap-3 text-center mt-2">
+              <span class="text-[11px] font-medium text-slate-500">โป้ง</span>
+              <span class="text-[11px] font-medium text-slate-500">ชี้</span>
+              <span class="text-[11px] font-medium text-slate-500">กลาง</span>
+              <span class="text-[11px] font-medium text-slate-500">นาง</span>
+              <span class="text-[11px] font-medium text-slate-500">ก้อย</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tray Action Buttons -->
+        <div class="w-full flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="applyActiveToAll()"
+            class="btn-glossy flex-1 min-w-[150px] py-3 px-4 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 text-white font-semibold text-sm shadow-lg shadow-pink-300/50 border border-white/60">
+            ✨ ทาครบทุกนิ้ว (Apply All)
+          </button>
+          <button onclick="resetNails()"
+            class="btn-glossy py-3 px-4 rounded-2xl bg-white/90 text-fuchsia-700 font-semibold text-sm shadow-md border-2 border-pink-200 hover:bg-pink-50">
+            🧼 ล้างเล็บ (Reset)
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. RIGHT PANEL: ORDER RECEIPT TICKET -->
+      <section class="lg:col-span-3 w-full">
+        <div class="receipt-paper p-5 pb-6 flex flex-col gap-3">
+          <!-- Receipt Header -->
+          <div class="text-center border-b-2 border-dashed border-pink-200 pb-3">
+            <div class="font-y2k text-xs tracking-widest text-pink-500 font-bold">★ NAIL STUDIO RECEIPT ★</div>
+            <div id="receiptSubHeader" class="text-[11px] text-slate-400 mt-0.5">ORDER #001 • LIVE TICKET</div>
+          </div>
+
+          <!-- ORDER MODE CONTENT -->
+          <div id="orderModePanel" class="flex flex-col gap-3">
+            <!-- Customer Info -->
+            <div class="flex items-center gap-3 bg-pink-50/80 rounded-2xl p-2.5 border border-pink-100">
+              <div id="custAvatar" class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center text-2xl border-2 border-white shadow-sm shrink-0">
+                👧🏻
+              </div>
+              <div class="min-w-0">
+                <div id="custName" class="font-bold text-sm text-fuchsia-900 truncate">น้องมิ้นต์</div>
+                <div id="custQuote" class="text-[11px] text-fuchsia-600/90 leading-tight">"ขอเล็บน่ารักๆ หวานกรุบเลยค่า~"</div>
+              </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="space-y-2 text-xs">
+              <div class="font-semibold text-slate-500 uppercase tracking-wider text-[10px]">รายละเอียดออเดอร์ (ต้องครบ 5 นิ้ว)</div>
+              <div id="orderChecklist" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="border-t-2 border-dashed border-pink-200 pt-2.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">ราคาออเดอร์</span>
+              <span id="orderPrice" class="font-y2k text-lg font-extrabold text-pink-600">฿290</span>
+            </div>
+
+            <!-- Serve CTA -->
+            <button onclick="serveOrder()"
+              class="btn-glossy w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm shadow-lg shadow-pink-300/60 border border-white/50">
+              แพ็กกล่องส่งลูกค้า ✨
+            </button>
+          </div>
+
+          <!-- FREE STYLE MODE CONTENT -->
+          <div id="freeModePanel" class="hidden flex-col gap-3">
+            <div class="bg-purple-50/80 rounded-2xl p-3 border border-purple-100 text-center">
+              <div class="text-lg">🎨✨</div>
+              <div class="font-bold text-sm text-purple-900">Free Style Studio</div>
+              <div class="text-[11px] text-purple-600">ออกแบบเล็บตามใจชอบ ไม่มีกรอบ!</div>
+            </div>
+
+            <div id="freeReceiptItems" class="space-y-1.5 text-xs text-slate-600">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="border-t-2 border-dashed border-pink-200 pt-2.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">มูลค่าเซตนี้</span>
+              <span id="freeTotalPrice" class="font-y2k text-lg font-extrabold text-purple-600">฿199</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <button onclick="randomizeSet()"
+                class="btn-glossy w-full py-2.5 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold text-xs shadow-md">
+                🎲 สุ่มไอเดีย (Randomize)
+              </button>
+              <button onclick="openSnapshotModal()"
+                class="btn-glossy w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white font-bold text-sm shadow-lg shadow-pink-200">
+                📸 บันทึกภาพเซตนี้
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== RESULT / SNAPSHOT MODAL ==================== -->
+  <div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-fuchsia-950/40 backdrop-blur-sm p-4">
+    <div class="glass-panel bg-white/95 rounded-[32px] max-w-md w-full p-6 text-center shadow-2xl border-4 border-white transform transition-all scale-95 opacity-0" id="modalCard">
+      <div id="modalEmoji" class="text-5xl mb-2">💖</div>
+      <h2 id="modalTitle" class="font-y2k text-2xl font-extrabold text-pink-600 mb-1">น่ารักมากก!</h2>
+      <div id="modalStars" class="text-2xl tracking-widest mb-2">⭐⭐⭐</div>
+      <p id="modalMessage" class="text-sm text-slate-600 mb-4">ตรงเรฟสุดๆ ถูกใจมากเลยค่ะ!</p>
+
+      <!-- Dynamic Extra Content (Reward or Snapshot Preview) -->
+      <div id="modalExtra" class="mb-5"></div>
+
+      <button id="modalActionBtn" onclick="closeModal()"
+        class="btn-glossy w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 text-white font-bold text-sm shadow-lg">
+        รับลูกค้าคนต่อไป ✨
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Shapes, Colors, Patterns, Charms, Customers)
+    // =========================================================================
+
+    const SHAPES = [
+      { id: 'almond', name: 'Almond', th: 'อัลมอนด์', path: 'M 22 162 C 18 115, 22 48, 50 12 C 78 48, 82 115, 78 162 C 75 174, 25 174, 22 162 Z' },
+      { id: 'coffin', name: 'Coffin', th: 'คอฟฟิน', path: 'M 20 162 L 28 18 Q 50 14 72 18 L 80 162 C 77 174, 23 174, 20 162 Z' },
+      { id: 'stiletto', name: 'Stiletto', th: 'ปลายแหลม', path: 'M 22 162 C 20 110, 32 52, 50 8 C 68 52, 80 110, 78 162 C 75 174, 25 174, 22 162 Z' },
+      { id: 'round', name: 'Round', th: 'สั้นมน', path: 'M 20 162 L 20 82 C 20 38, 80 38, 80 82 L 80 162 C 77 174, 23 174, 20 162 Z' }
+    ];
+
+    const COLORS = [
+      { id: 'bubblegum', name: 'Bubblegum Pink', th: 'ชมพูบับเบิ้ลกัม', hex: '#ff85c0' },
+      { id: 'cherry', name: 'Cherry Red', th: 'แดงเชอร์รี', hex: '#e62e5c' },
+      { id: 'lavender', name: 'Lavender', th: 'ม่วงลาเวนเดอร์', hex: '#c59bff' },
+      { id: 'babyblue', name: 'Baby Blue', th: 'ฟ้าเบบี้บลู', hex: '#8fd3ff' },
+      { id: 'mint', name: 'Mint', th: 'เขียวมิ้นต์', hex: '#7de6c3' },
+      { id: 'butter', name: 'Butter Yellow', th: 'เหลืองเนย', hex: '#ffe680' },
+      { id: 'milky', name: 'Milky White', th: 'ขาวน้ำนม', hex: '#fff8f5' },
+      { id: 'jetblack', name: 'Jet Black', th: 'ดำเงา', hex: '#26232b' },
+      { id: 'hotpink', name: 'Hot Pink', th: 'ชมพูช็อกกิ้งพิ้งก์', hex: '#ff2a93' },
+      { id: 'peach', name: 'Peach', th: 'พีชละมุน', hex: '#ffab91' },
+      { id: 'mocha', name: 'Mocha', th: 'น้ำตาลมอคค่า', hex: '#9e735c' },
+      { id: 'chrome', name: 'Chrome Silver', th: 'เงินโครเมียม', hex: '#cfd8e3' }
+    ];
+
+    const PATTERNS = [
+      { id: 'glossy', name: 'Glossy Plain', th: 'เรียบเงา', icon: '✨', price: 0 },
+      { id: 'french', name: 'French Tip', th: 'ปลายเฟรนช์', icon: '🌙', price: 40 },
+      { id: 'aura', name: 'Aura Blush', th: 'ออร่าแก้มใส', icon: '🌸', price: 50 },
+      { id: 'glitter', name: 'Glitter', th: 'กลิตเตอร์วิ้ง', icon: '💫', price: 45 },
+      { id: 'polka', name: 'Polka Dots', th: 'ลายจุด', icon: '⚪', price: 35 },
+      { id: 'checker', name: 'Y2K Checker', th: 'ลายตาราง', icon: '🏁', price: 50 },
+      { id: 'cateye', name: 'Cat-Eye', th: 'ลูกแก้ววิ้ง', icon: '🔮', price: 60 }
+    ];
+
+    const CHARMS = [
+      { id: 'none', name: 'Remove', th: 'ไม่ติด/ลบออก', emoji: '🚫', price: 0 },
+      { id: 'bow', name: 'Bow', th: 'โบว์', emoji: '🎀', price: 25 },
+      { id: 'cherry', name: 'Cherry', th: 'เชอร์รี', emoji: '🍒', price: 25 },
+      { id: 'pearl', name: 'Pearl', th: 'ไข่มุก', emoji: '⚪', price: 20 },
+      { id: 'star', name: 'Star', th: 'ดาววิ้ง', emoji: '✨', price: 20 },
+      { id: 'heart', name: 'Heart', th: 'หัวใจ', emoji: '💖', price: 25 },
+      { id: 'butterfly', name: 'Butterfly', th: 'ผีเสื้อ', emoji: '🦋', price: 30 },
+      { id: 'gem', name: 'Diamond', th: 'เพชร', emoji: '💎', price: 35 }
+    ];
+
+    const CUSTOMERS = [
+      { name: 'น้องมิ้นต์', avatar: '👧🏻', quotes: ['ขอเล็บน่ารักๆ หวานกรุบเลยค่า~', 'จะไปคาเฟ่กับเพื่อน ขอปังๆ นะคะ!'] },
+      { name: 'พี่พลอย', avatar: '👩🏻‍🎤', quotes: ['ขอฟีล Y2K ตัวแม่เลยค่ะน้อง!', 'เอาแบบถ่ายรูปขึ้นสุดๆ นะคะ'] },
+      { name: 'น้องบีม', avatar: '👱🏻‍♀️', quotes: ['พรุ่งนี้มีเดต ขอสวยจึ้งๆ เลยค่า', 'ชอบสไตล์ลูกคุณมาก จัดให้หน่อยน้า'] },
+      { name: 'คุณแอล', avatar: '👩🏻‍🦱', quotes: ['อยากได้เซตนี้เป๊ะๆ ตามเรฟเลยค่ะ', 'ร้านนี้ทำสวยมาก ขอลองหน่อยนะคะ'] },
+      { name: 'น้องเค้ก', avatar: '👧🏼', quotes: ['ขอแบบคิ้วท์ๆ มุ้งมิ้งที่สุดในโลก!', 'ติดอะไหล่น่ารักๆ ให้ด้วยน้า~'] }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+
+    const state = {
+      mode: 'order', // 'order' | 'free'
+      soundOn: true,
+      coins: 120,
+      completedOrders: 0,
+      orderNumber: 1,
+      activeTab: 'color', // 'shape' | 'color' | 'pattern' | 'charm'
+      activeTool: {
+        type: 'color',
+        id: 'bubblegum'
+      },
+      shape: 'almond',
+      nails: Array.from({ length: 5 }, () => ({
+        color: 'milky',
+        pattern: 'glossy',
+        charm: 'none'
+      })),
+      currentOrder: null
+    };
+
+    // =========================================================================
+    // 3. WEB AUDIO API SYNTHESIZER (Cute Pop, Brush, Sparkle, Ding)
+    // =========================================================================
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'brush') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (type === 'sparkle') {
+          [660, 880, 1100, 1320].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.16);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.055);
+            osc.stop(now + idx * 0.055 + 0.16);
+          });
+        } else if (type === 'ding') {
+          [880, 1318.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.45);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById('btnSound').textContent = state.soundOn ? '🔊' : '🔇';
+      if (state.soundOn) playSound('pop');
+    }
+
+    // =========================================================================
+    // 4. FLOATING SPARKLE EFFECTS
+    // =========================================================================
+
+    function spawnSparkles(x, y, count = 5) {
+      const icons = ['✨', '💖', '⭐', '🌸'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle-particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const dx = (Math.random() - 0.5) * 90 + 'px';
+        const dy = (-25 - Math.random() * 55) + 'px';
+        el.style.setProperty('--dx', dx);
+        el.style.setProperty('--dy', dy);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING: TOOL SHELF (LEFT PANEL)
+    // =========================================================================
+
+    function selectTab(tab) {
+      state.activeTab = tab;
+      playSound('pop');
+
+      // Update Tab Styles
+      ['shape', 'color', 'pattern', 'charm'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all bg-white text-pink-600 shadow-sm';
+        } else {
+          btn.className = 'tab-btn py-2 px-1 rounded-xl text-xs font-semibold transition-all text-fuchsia-800 hover:bg-white/50';
+        }
+      });
+
+      renderToolShelf();
+    }
+
+    function selectTool(type, id) {
+      if (type === 'shape') {
+        state.shape = id;
+        playSound('pop');
+        document.getElementById('trayShapeBadge').textContent = SHAPES.find(s => s.id === id).name;
+        renderNailTray();
+        updateReceipt();
+        renderToolShelf();
+        return;
+      }
+
+      state.activeTool = { type, id };
+      playSound('pop');
+      updateActiveToolLabel();
+      renderToolShelf();
+    }
+
+    function updateActiveToolLabel() {
+      const el = document.getElementById('activeToolLabel');
+      const { type, id } = state.activeTool;
+      if (type === 'color') {
+        const c = COLORS.find(x => x.id === id);
+        el.innerHTML = `<span class="w-3.5 h-3.5 rounded-full border border-slate-300 inline-block" style="background:${c.hex}"></span> ${c.th}`;
+      } else if (type === 'pattern') {
+        const p = PATTERNS.find(x => x.id === id);
+        el.innerHTML = `${p.icon} ${p.th}`;
+      } else if (type === 'charm') {
+        const ch = CHARMS.find(x => x.id === id);
+        el.innerHTML = `${ch.emoji} ${ch.th}`;
+      }
+    }
+
+    function renderToolShelf() {
+      const container = document.getElementById('toolContent');
+
+      if (state.activeTab === 'shape') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-3 p-1">
+            ${SHAPES.map(s => {
+              const active = state.shape === s.id;
+              return `
+                <button onclick="selectTool('shape', '${s.id}')"
+                  class="flex flex-col items-center justify-center p-3 rounded-2xl border-2 transition-all ${active ? 'bg-pink-50 border-pink-400 shadow-md scale-[1.02]' : 'bg-white/80 border-white hover:border-pink-200'}">
+                  <svg viewBox="0 0 100 180" class="w-12 h-20 drop-shadow-sm">
+                    <path d="${s.path}" fill="#ffd1e8" stroke="#ff6eb4" stroke-width="4" />
+                    <path d="M 33 55 Q 35 35 45 25" stroke="white" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                  </svg>
+                  <span class="font-bold text-xs text-fuchsia-900 mt-1">${s.name}</span>
+                  <span class="text-[11px] text-fuchsia-600/80">${s.th}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.activeTab === 'color') {
+        container.innerHTML = `
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5 p-1">
+            ${COLORS.map(c => {
+              const active = state.activeTool.type === 'color' && state.activeTool.id === c.id;
+              return `
+                <button onclick="selectTool('color', '${c.id}')"
+                  class="polish-btn flex flex-col items-center p-2 rounded-2xl border-2 ${active ? 'active-tool bg-pink-50/90 border-pink-400' : 'bg-white/75 border-white/80 hover:border-pink-200'}">
+                  <!-- Cute Glossy Nail Polish Bottle SVG -->
+                  <svg viewBox="0 0 60 88" class="w-11 h-16 drop-shadow-sm">
+                    <!-- Cap -->
+                    <rect x="21" y="4" width="18" height="28" rx="4" fill="#2d1f33" />
+                    <rect x="24" y="6" width="4" height="24" rx="2" fill="white" opacity="0.28" />
+                    <!-- Neck -->
+                    <rect x="23" y="32" width="14" height="6" fill="#e2e8f0" />
+                    <!-- Glass Body -->
+                    <rect x="8" y="38" width="44" height="44" rx="12" fill="${c.hex}" stroke="#ffffff" stroke-width="2.5" />
+                    <!-- Glossy Reflection -->
+                    <path d="M 15 46 L 15 72" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+                    <circle cx="44" cy="48" r="2.5" fill="white" opacity="0.65" />
+                  </svg>
+                  <span class="text-[11px] font-semibold text-fuchsia-900 leading-tight mt-1 text-center">${c.th}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.activeTab === 'pattern') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 p-1">
+            ${PATTERNS.map(p => {
+              const active = state.activeTool.type === 'pattern' && state.activeTool.id === p.id;
+              return `
+                <button onclick="selectTool('pattern', '${p.id}')"
+                  class="flex items-center gap-2.5 p-3 rounded-2xl border-2 text-left transition-all ${active ? 'bg-pink-50 border-pink-400 shadow-md scale-[1.02]' : 'bg-white/80 border-white hover:border-pink-200'}">
+                  <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center text-lg shrink-0">${p.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs text-fuchsia-900 truncate">${p.th}</div>
+                    <div class="text-[10px] text-fuchsia-500">${p.name}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.activeTab === 'charm') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 p-1">
+            ${CHARMS.map(ch => {
+              const active = state.activeTool.type === 'charm' && state.activeTool.id === ch.id;
+              return `
+                <button onclick="selectTool('charm', '${ch.id}')"
+                  class="flex items-center gap-2.5 p-3 rounded-2xl border-2 text-left transition-all ${active ? 'bg-pink-50 border-pink-400 shadow-md scale-[1.02]' : 'bg-white/80 border-white hover:border-pink-200'}">
+                  <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-100 to-amber-50 flex items-center justify-center text-xl shrink-0">${ch.emoji}</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs text-fuchsia-900 truncate">${ch.th}</div>
+                    <div class="text-[10px] text-fuchsia-500">${ch.name}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING: SILVER TRAY & SVG NAILS (CENTER STAGE)
+    // =========================================================================
+
+    function getPatternSVG(patternId, nailIndex) {
+      if (patternId === 'french') {
+        return `
+          <path d="M 10 48 Q 50 72 90 48 L 90 0 L 10 0 Z" fill="#ffffff" opacity="0.92" />
+          <path d="M 10 48 Q 50 72 90 48" stroke="#ffe4f2" stroke-width="3" fill="none" />
+        `;
+      }
+      if (patternId === 'aura') {
+        return `
+          <defs>
+            <radialGradient id="auraGrad-${nailIndex}" cx="50%" cy="52%" r="42%">
+              <stop offset="0%" stop-color="#ff3ea5" stop-opacity="0.85" />
+              <stop offset="55%" stop-color="#ff85c0" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#ff85c0" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="100" height="180" fill="url(#auraGrad-${nailIndex})" />
+        `;
+      }
+      if (patternId === 'glitter') {
+        return `
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="32" cy="40" r="3.5" />
+            <circle cx="65" cy="52" r="2.8" />
+            <circle cx="48" cy="78" r="4" />
+            <circle cx="30" cy="108" r="2.5" />
+            <circle cx="68" cy="118" r="3.5" />
+            <circle cx="45" cy="142" r="3" />
+            <circle cx="58" cy="30" r="2.2" />
+            <path d="M 50 56 L 52 62 L 58 64 L 52 66 L 50 72 L 48 66 L 42 64 L 48 62 Z" fill="#fff5b8" />
+            <path d="M 38 122 L 40 127 L 45 129 L 40 131 L 38 136 L 36 131 L 31 129 L 36 127 Z" fill="#fff5b8" />
+          </g>
+        `;
+      }
+      if (patternId === 'polka') {
+        return `
+          <g fill="#ffffff" opacity="0.82">
+            <circle cx="34" cy="45" r="7" />
+            <circle cx="66" cy="45" r="7" />
+            <circle cx="50" cy="75" r="7" />
+            <circle cx="34" cy="105" r="7" />
+            <circle cx="66" cy="105" r="7" />
+            <circle cx="50" cy="135" r="7" />
+            <circle cx="34" cy="160" r="7" />
+            <circle cx="66" cy="160" r="7" />
+          </g>
+        `;
+      }
+      if (patternId === 'checker') {
+        let rects = '';
+        const size = 20;
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 5; c++) {
+            if ((r + c) % 2 === 0) {
+              rects += `<rect x="${c * size}" y="${r * size}" width="${size}" height="${size}" fill="#ffffff" opacity="0.45" />`;
+            }
+          }
+        }
+        return rects;
+      }
+      if (patternId === 'cateye') {
+        return `
+          <defs>
+            <linearGradient id="catGrad-${nailIndex}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05" />
+              <stop offset="42%" stop-color="#ffffff" stop-opacity="0.72" />
+              <stop offset="55%" stop-color="#e0f2fe" stop-opacity="0.8" />
+              <stop offset="70%" stop-color="#ffffff" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="100" height="180" fill="url(#catGrad-${nailIndex})" />
+        `;
+      }
+      return '';
+    }
+
+    function buildSingleNailSVG(nail, index, shapeObj, sizeClass = 'w-full max-w-[78px] h-auto') {
+      const colorObj = COLORS.find(c => c.id === nail.color) || COLORS[0];
+      const charmObj = CHARMS.find(c => c.id === nail.charm) || CHARMS[0];
+      const clipId = `nail-clip-${index}-${Math.floor(Math.random() * 10000)}`;
+      const scaleHeights = [0.92, 0.98, 1.04, 0.98, 0.85]; // Natural finger proportions
+
+      return `
+        <svg viewBox="0 0 100 185" class="${sizeClass} drop-shadow-[0_8px_10px_rgba(88,42,102,0.2)]" style="transform: scale(${scaleHeights[index]})">
+          <defs>
+            <clipPath id="${clipId}">
+              <path d="${shapeObj.path}" />
+            </clipPath>
+            <linearGradient id="gloss-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="85%" stop-color="#000000" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+            </linearGradient>
+          </defs>
+
+          <!-- Clipped Nail Content -->
+          <g clip-path="url(#${clipId})">
+            <!-- Base Color -->
+            <rect x="0" y="0" width="100" height="185" fill="${colorObj.hex}" />
+            <!-- Pattern Layer -->
+            ${getPatternSVG(nail.pattern, clipId)}
+            <!-- 3D Cylindrical Shading -->
+            <rect x="0" y="0" width="100" height="185" fill="url(#gloss-${clipId})" />
+            <!-- Glossy Specular Highlight -->
+            <path d="M 30 42 C 28 75, 29 115, 34 148" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" fill="none" opacity="0.55" />
+            <circle cx="32" cy="28" r="3.5" fill="#ffffff" opacity="0.7" />
+          </g>
+
+          <!-- Subtle Crisp Outline -->
+          <path d="${shapeObj.path}" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" />
+
+          <!-- Charm Layer -->
+          ${charmObj.id !== 'none' ? `
+            <text x="50" y="128" text-anchor="middle" font-size="30" style="filter: drop-shadow(0 3px 3px rgba(0,0,0,0.22));">${charmObj.emoji}</text>
+          ` : ''}
+        </svg>
+      `;
+    }
+
+    function renderNailTray(popIndex = -1) {
+      const tray = document.getElementById('nailTray');
+      const shapeObj = SHAPES.find(s => s.id === state.shape) || SHAPES[0];
+
+      tray.innerHTML = state.nails.map((nail, i) => `
+        <div onclick="handleNailClick(${i}, event)"
+          class="nail-slot w-full flex justify-center items-end ${popIndex === i ? 'pop-anim' : ''}"
+          title="คลิกเพื่อแต่งเล็บนิ้วนี้">
+          ${buildSingleNailSVG(nail, i, shapeObj)}
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. INTERACTIONS: PAINTING, APPLY ALL, RESET, RANDOMIZE
+    // =========================================================================
+
+    function handleNailClick(index, event) {
+      const { type, id } = state.activeTool;
+      if (type === 'color') {
+        state.nails[index].color = id;
+        playSound('brush');
+      } else if (type === 'pattern') {
+        state.nails[index].pattern = id;
+        playSound('pop');
+      } else if (type === 'charm') {
+        state.nails[index].charm = id;
+        playSound('pop');
+      }
+
+      if (event) spawnSparkles(event.clientX, event.clientY, 4);
+      renderNailTray(index);
+      updateReceipt();
+    }
+
+    function applyActiveToAll() {
+      const { type, id } = state.activeTool;
+      state.nails.forEach(n => {
+        if (type === 'color') n.color = id;
+        else if (type === 'pattern') n.pattern = id;
+        else if (type === 'charm') n.charm = id;
+      });
+      playSound('sparkle');
+      const trayRect = document.getElementById('nailTray').getBoundingClientRect();
+      spawnSparkles(trayRect.left + trayRect.width / 2, trayRect.top + trayRect.height / 2, 10);
+      renderNailTray();
+      updateReceipt();
+    }
+
+    function resetNails() {
+      state.nails = Array.from({ length: 5 }, () => ({
+        color: 'milky',
+        pattern: 'glossy',
+        charm: 'none'
+      }));
+      playSound('pop');
+      renderNailTray();
+      updateReceipt();
+    }
+
+    function randomizeSet() {
+      const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+      state.shape = rand(SHAPES).id;
+      const baseColor = rand(COLORS).id;
+      const basePattern = rand(PATTERNS).id;
+      const charmChoice = rand(CHARMS).id;
+
+      state.nails = Array.from({ length: 5 }, (_, idx) => ({
+        color: baseColor,
+        pattern: basePattern,
+        charm: idx === 2 || idx === 3 ? charmChoice : (Math.random() > 0.5 ? charmChoice : 'none')
+      }));
+
+      document.getElementById('trayShapeBadge').textContent = SHAPES.find(s => s.id === state.shape).name;
+      playSound('sparkle');
+      renderToolShelf();
+      renderNailTray();
+      updateReceipt();
+    }
+
+    // =========================================================================
+    // 8. ORDER SYSTEM & RECEIPT LOGIC
+    // =========================================================================
+
+    function generateNewOrder() {
+      const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+      const cust = rand(CUSTOMERS);
+      const shape = rand(SHAPES);
+      const color = rand(COLORS);
+      const pattern = rand(PATTERNS);
+      const charm = rand(CHARMS.filter(c => c.id !== 'none'));
+      const price = 199 + pattern.price + charm.price;
+
+      state.currentOrder = {
+        customer: cust.name,
+        avatar: cust.avatar,
+        quote: rand(cust.quotes),
+        shape: shape.id,
+        color: color.id,
+        pattern: pattern.id,
+        charm: charm.id,
+        price
+      };
+
+      updateReceipt();
+    }
+
+    function updateReceipt() {
+      document.getElementById('receiptSubHeader').textContent =
+        state.mode === 'order'
+          ? `ORDER #${String(state.orderNumber).padStart(3, '0')} • LIVE TICKET`
+          : `FREE STYLE • CUSTOM RECEIPT`;
+
+      if (state.mode === 'order' && state.currentOrder) {
+        const ord = state.currentOrder;
+        document.getElementById('custAvatar').textContent = ord.avatar;
+        document.getElementById('custName').textContent = ord.customer;
+        document.getElementById('custQuote').textContent = `"${ord.quote}"`;
+        document.getElementById('orderPrice').textContent = `฿${ord.price}`;
+
+        const shapeMatch = state.shape === ord.shape;
+        const colorCount = state.nails.filter(n => n.color === ord.color).length;
+        const patternCount = state.nails.filter(n => n.pattern === ord.pattern).length;
+        const charmCount = state.nails.filter(n => n.charm === ord.charm).length;
+
+        const shapeObj = SHAPES.find(s => s.id === ord.shape);
+        const colorObj = COLORS.find(c => c.id === ord.color);
+        const patternObj = PATTERNS.find(p => p.id === ord.pattern);
+        const charmObj = CHARMS.find(c => c.id === ord.charm);
+
+        const rows = [
+          {
+            label: 'ทรงเล็บ',
+            val: `${shapeObj.th} (${shapeObj.name})`,
+            done: shapeMatch,
+            progress: shapeMatch ? '✓' : '0/1'
+          },
+          {
+            label: 'สีพื้น',
+            val: `<span class="inline-block w-3 h-3 rounded-full border border-slate-300 align-middle mr-1" style="background:${colorObj.hex}"></span>${colorObj.th}`,
+            done: colorCount === 5,
+            progress: colorCount === 5 ? '✓' : `${colorCount}/5`
+          },
+          {
+            label: 'ลาย/ฟินิช',
+            val: `${patternObj.icon} ${patternObj.th}`,
+            done: patternCount === 5,
+            progress: patternCount === 5 ? '✓' : `${patternCount}/5`
+          },
+          {
+            label: 'ของตกแต่ง',
+            val: `${charmObj.emoji} ${charmObj.th}`,
+            done: charmCount === 5,
+            progress: charmCount === 5 ? '✓' : `${charmCount}/5`
+          }
+        ];
+
+        document.getElementById('orderChecklist').innerHTML = rows.map(r => `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border ${r.done ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50/80 border-slate-100 text-slate-700'}">
+            <div>
+              <span class="text-[10px] text-slate-400 block leading-none">${r.label}</span>
+              <span class="font-semibold text-xs">${r.val}</span>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${r.done ? 'bg-emerald-500 text-white' : 'bg-pink-100 text-pink-600'}">
+              ${r.progress}
+            </span>
+          </div>
+        `).join('');
+      } else {
+        // Free Style Receipt
+        const shapeObj = SHAPES.find(s => s.id === state.shape);
+        const uniqueColors = [...new Set(state.nails.map(n => COLORS.find(c => c.id === n.color).th))];
+        const uniquePatterns = [...new Set(state.nails.map(n => PATTERNS.find(p => p.id === n.pattern)))];
+        const charmsUsed = state.nails.filter(n => n.charm !== 'none').map(n => CHARMS.find(c => c.id === n.charm));
+
+        const patternCost = uniquePatterns.reduce((sum, p) => sum + p.price, 0);
+        const charmCost = charmsUsed.reduce((sum, c) => sum + c.price, 0);
+        const total = 199 + patternCost + charmCost;
+
+        document.getElementById('freeTotalPrice').textContent = `฿${total}`;
+        document.getElementById('freeReceiptItems').innerHTML = `
+          <div class="flex justify-between"><span>ทรงเล็บ (${shapeObj.th})</span><span class="font-semibold">฿199</span></div>
+          <div class="flex justify-between"><span>สีที่ใช้ (${uniqueColors.length} สี)</span><span class="font-semibold">ฟรี</span></div>
+          <div class="flex justify-between"><span>ลาย/ฟินิช (${uniquePatterns.length} แบบ)</span><span class="font-semibold">฿${patternCost}</span></div>
+          <div class="flex justify-between"><span>ของตกแต่ง (${charmsUsed.length} ชิ้น)</span><span class="font-semibold">฿${charmCost}</span></div>
+        `;
+      }
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      playSound('pop');
+
+      const btnOrder = document.getElementById('btnModeOrder');
+      const btnFree = document.getElementById('btnModeFree');
+      const orderPanel = document.getElementById('orderModePanel');
+      const freePanel = document.getElementById('freeModePanel');
+
+      if (mode === 'order') {
+        btnOrder.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-sm';
+        btnFree.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-fuchsia-800 hover:bg-white/60';
+        orderPanel.classList.remove('hidden');
+        orderPanel.classList.add('flex');
+        freePanel.classList.add('hidden');
+        freePanel.classList.remove('flex');
+      } else {
+        btnFree.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white shadow-sm';
+        btnOrder.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-fuchsia-800 hover:bg-white/60';
+        freePanel.classList.remove('hidden');
+        freePanel.classList.add('flex');
+        orderPanel.classList.add('hidden');
+        orderPanel.classList.remove('flex');
+      }
+
+      updateReceipt();
+    }
+
+    // =========================================================================
+    // 9. SERVE ORDER & SNAPSHOT MODAL
+    // =========================================================================
+
+    function serveOrder() {
+      const ord = state.currentOrder;
+      if (!ord) return;
+
+      // Calculate Score (0 - 100%)
+      let score = 0;
+      if (state.shape === ord.shape) score += 25;
+      score += (state.nails.filter(n => n.color === ord.color).length / 5) * 25;
+      score += (state.nails.filter(n => n.pattern === ord.pattern).length / 5) * 25;
+      score += (state.nails.filter(n => n.charm === ord.charm).length / 5) * 25;
+      score = Math.round(score);
+
+      let stars = 1;
+      let emoji = '🥺';
+      let title = 'เกือบตรงแล้วน้า!';
+      let msg = 'ยังไม่ค่อยตรงเรฟเท่าไหร่ แต่ก็ยังน่ารักอยู่ค่า~';
+      let tip = 10;
+
+      if (score >= 95) {
+        stars = 3;
+        emoji = '💖';
+        title = 'น่ารักมากก ตรงเรฟสุดๆ!';
+        msg = `${ord.customer} ชอบมากกก! ให้ทิปเพิ่มแบบจุกๆ ไปเลยค่า ✨`;
+        tip = 80;
+      } else if (score >= 65) {
+        stars = 2;
+        emoji = '🥰';
+        title = 'สวยเลยค่า ชอบมาก!';
+        msg = `${ord.customer} ยิ้มแก้มปริ ตรงใจเกือบเป๊ะเลยค่ะ!`;
+        tip = 40;
+      }
+
+      const earnedCoins = Math.round((ord.price * (score / 100)) * 0.4) + tip;
+      state.coins += earnedCoins;
+      state.completedOrders += 1;
+      state.orderNumber += 1;
+
+      document.getElementById('coinCount').textContent = state.coins;
+      document.getElementById('orderCount').textContent = state.completedOrders;
+
+      playSound('ding');
+
+      openModal({
+        emoji,
+        title,
+        stars: '⭐'.repeat(stars) + '☆'.repeat(3 - stars),
+        message: msg,
+        extraHTML: `
+          <div class="bg-pink-50 rounded-2xl p-3 border border-pink-200 flex justify-around items-center">
+            <div>
+              <div class="text-[11px] text-slate-500">ความตรงเรฟ</div>
+              <div class="font-y2k text-xl font-extrabold text-fuchsia-600">${score}%</div>
+            </div>
+            <div class="h-8 w-px bg-pink-200"></div>
+            <div>
+              <div class="text-[11px] text-slate-500">ได้รับเหรียญ</div>
+              <div class="font-y2k text-xl font-extrabold text-amber-500">+${earnedCoins} 💰</div>
+            </div>
+          </div>
+        `,
+        buttonText: 'รับลูกค้าคนต่อไป ✨',
+        onAction: () => {
+          closeModal();
+          resetNails();
+          generateNewOrder();
+        }
+      });
+    }
+
+    function openSnapshotModal() {
+      playSound('sparkle');
+      const shapeObj = SHAPES.find(s => s.id === state.shape);
+      const previewNails = state.nails.map((n, i) => `
+        <div class="w-14">${buildSingleNailSVG(n, i, shapeObj, 'w-full h-auto')}</div>
+      `).join('');
+
+      openModal({
+        emoji: '📸',
+        title: 'MY Y2K NAIL SET',
+        stars: '✨ 💖 ✨',
+        message: 'เซตเล็บสุดปังที่คุณออกแบบเอง! แคปหน้าจอเก็บไว้อวดเพื่อนได้เลย~',
+        extraHTML: `
+          <div class="silver-tray-inner p-4 rounded-3xl flex items-end justify-center gap-1.5 border-2 border-white shadow-inner">
+            ${previewNails}
+          </div>
+        `,
+        buttonText: 'กลับไปแต่งเล็บต่อ 💅',
+        onAction: () => closeModal()
+      });
+    }
+
+    let modalCallback = null;
+    function openModal({ emoji, title, stars, message, extraHTML, buttonText, onAction }) {
+      document.getElementById('modalEmoji').textContent = emoji;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalStars').textContent = stars;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalExtra').innerHTML = extraHTML;
+      document.getElementById('modalActionBtn').textContent = buttonText;
+      modalCallback = onAction;
+
+      const modal = document.getElementById('gameModal');
+      const card = document.getElementById('modalCard');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      }, 20);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('gameModal');
+      const card = document.getElementById('modalCard');
+      card.classList.remove('scale-100', 'opacity-100');
+      card.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 180);
+    }
+
+    document.getElementById('modalActionBtn').onclick = () => {
+      if (modalCallback) modalCallback();
+      else closeModal();
+    };
+
+    // =========================================================================
+    // 10. INITIALIZE GAME
+    // =========================================================================
+
+    window.onload = function () {
+      updateActiveToolLabel();
+      renderToolShelf();
+      renderNailTray();
+      generateNewOrder();
+    };
+  </script>
+</body>
+</html>
